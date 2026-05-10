@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CozySpace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="cozy-night">
+
+  <div class="particles"></div>
+
+  <div class="particles"></div>
+
+<img
+  id="pixelCat"
+  class="pixel-cat"
+  src="assets/images/catblink.gif"
+  alt="CozySpace cat"
+>
+
+  <!-- Landing Page -->
+  <section class="landing-page page" id="landingPage">
+    <nav>
+      <h2>☁️ CozySpace</h2>
+
+<div class="nav-links">
+
+  <div class="nav-item">
+    <span>focus</span>
+    <div class="tooltip-box">
+      <img src="assets/images/focus.png" alt="focus">
+      <p>Start a cozy Pomodoro session and earn XP while you study.</p>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <span>music</span>
+    <div class="tooltip-box">
+      <img src="assets/images/music.webp" alt="music">
+      <p>Choose lo-fi, rain, cafe, or fireplace sounds for your mood.</p>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <span>notes</span>
+    <div class="tooltip-box">
+      <img src="assets/images/notes.png" alt="notes">
+      <p>Write tiny reminders and keep your thoughts in sticky notes.</p>
+    </div>
+  </div>
+
+</div>
+    </nav>
+
+    <div class="landing-content">
+      <h1>CozySpace</h1>
+
+      <div class="preview-window">
+        <img src="assets/images/Cozy-study-room.webp" alt="Cozy study room">
+      </div>
+
+      <p>
+        A soft little study room where you can focus, listen to cozy sounds,
+        write notes, and collect tiny productivity wins.
+      </p>
+
+      <button onclick="enterRoom()">enter room</button>
+    </div>
+  </section>
+
+  <!-- Study Room Page -->
+  <section class="room-page page hidden" id="roomPage">
+
+    <nav>
+      <h2>☁️ CozySpace</h2>
+
+      <select id="themeSelect" onchange="changeTheme()">
+        <option value="cozy-night">Cozy Night</option>
+        <option value="rainy-window">Rainy Window</option>
+        <option value="sakura-morning">Sakura Morning</option>
+        <option value="dark-academia">Dark Academia</option>
+      </select>
+    </nav>
+
+    <section class="timer-section">
+      <p class="section-label">focus session</p>
+
+      <div class="timer" id="timer">25:00</div>
+
+      <div class="mode-buttons">
+        <button onclick="setMode(25)">focus</button>
+        <button onclick="setMode(5)">short break</button>
+        <button onclick="setMode(15)">long break</button>
+      </div>
+
+      <div class="timer-controls">
+        <button onclick="startTimer()">start</button>
+        <button onclick="pauseTimer()">pause</button>
+        <button onclick="resetTimer()">reset</button>
+      </div>
+
+      <button class="focus-mode-btn" onclick="toggleFocusMode()">
+      enter deep focus ☾
+      </button>
+    </section>
+
+    <section class="small-widgets">
+
+      <div class="soft-widget quote-card">
+        <h3>gentle reminder</h3>
+        <p id="quote">Small progress is still progress.</p>
+      </div>
+
+      <div class="soft-widget music-card">
+        <h3>cozy sounds</h3>
+        <p id="musicName">Lo-fi Focus</p>
+
+        <div class="sound-buttons">
+          <button onclick="chooseSound('lofi')">lo-fi</button>
+          <button onclick="chooseSound('rain')">rain</button>
+          <button onclick="chooseSound('cafe')">cafe</button>
+          <button onclick="chooseSound('fireplace')">fireplace</button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="xp-section">
+      <h3>focus journey</h3>
+
+      <div class="xp-info">
+        <span>level <span id="level">1</span></span>
+        <span><span id="xp">0</span>/100 xp</span>
+      </div>
+
+      <div class="xp-bar">
+        <div id="xpFill"></div>
+      </div>
+
+      <p id="achievement">achievement: just getting started 🌱</p>
+    </section>
+
+    <section class="notes-section">
+      <h3>sticky notes</h3>
+
+      <div class="note-input">
+        <input type="text" id="noteInput" placeholder="write a tiny reminder..." />
+        <button onclick="addNote()">add</button>
+      </div>
+
+      <div id="notesList" class="notes-wall"></div>
+    </section>
+
+  </section>
+
+  <!-- Floating Music Player -->
+  <div class="mini-player">
+    <div class="album-art">🎧</div>
+
+    <div>
+      <p id="miniSong">Lo-fi Focus</p>
+      <small>cozy radio</small>
+    </div>
+
+    <button onclick="playMusic()">▶</button>
+    <button onclick="pauseMusic()">Ⅱ</button>
+
+    <input
+    class="mini-volume"
+    type="range"
+    min="0"
+    max="1"
+    step="0.1"
+    value="0.5"
+    onchange="changeVolume(this.value)">
+
+  </div>
+
+  <audio id="audioPlayer" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
